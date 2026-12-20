@@ -259,3 +259,12 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 .k-edu { background: #2f5b8a; } .k-health { background: #3d8a5a; } .k-culture { background: #8a5a34; } .k-park { background: #6f8f55; }
 .u-src { margin: 16px 0 0; font-size: 12px; color: var(--muted); max-width: 70em; }
 @media (max-width: 900px) { .u-body { grid-template-columns: 1fr; gap: 28px; } .u-row { grid-template-columns: 1fr 78px 78px; } }
+
+img[width][height]{max-width:100%;height:auto}
+@media (max-width: 760px), (max-width: 980px) and (pointer: coarse){
+
+.viewer-cover .gate {   /* 墙上开一个圆洞，透出航拍 */
+  position: absolute; inset: 0; background: url(images/mobile/aerial.jpg) center / cover;
+  clip-path: circle(28% at 50% 44%); transition: clip-path 1.2s cubic-bezier(.65, 0, .25, 1);
+}
+}

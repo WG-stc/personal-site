@@ -1,7 +1,7 @@
 
 (() => {
   const P = window.PORTFOLIO;
-  const hero = (p) => `${p.dir}/images/hero.jpg`;
+  const hero = (p) => `${p.dir}/images/${matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse)').matches?'mobile/':''}hero.jpg`;
   const collage = document.getElementById('collage');
   const list = document.getElementById('projects');
   const backs = document.getElementById('backdrops');

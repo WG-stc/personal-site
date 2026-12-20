@@ -262,3 +262,13 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 .sum-feat b { font-size: 18px; color: var(--ink); }
 .sum-feat span { margin-top: 4px; color: var(--muted); }
 @media (max-width: 900px) { .sum { grid-template-columns: 1fr; gap: 40px; } }
+
+img[width][height]{max-width:100%;height:auto}
+@media (max-width: 760px), (max-width: 980px) and (pointer: coarse){
+
+.viewer-cover {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  border: 0; cursor: pointer; color: #fff; font: inherit;
+  background: linear-gradient(rgba(61, 90, 51, 0.15), rgba(47, 91, 104, 0.45)), url(images/mobile/render-2.jpg) center / cover;
+}
+}

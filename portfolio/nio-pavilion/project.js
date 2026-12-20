@@ -46,7 +46,7 @@ const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
 document.querySelectorAll('.zoomable img').forEach((img) => {
   img.addEventListener('click', () => {
-    lbImg.src = img.currentSrc || img.src;
+    lbImg.src = img.src;
     lbImg.alt = img.alt;
     lb.classList.remove('full');
     lb.hidden = false;

@@ -33,7 +33,11 @@
     .pf-next { grid-template-columns: 1fr; }
     .pf-next a { min-height: 170px; }
     .pf-next a + a { border-left: 0; border-top: 1px solid #262626; }
-    .pf-dock { left: 10px; bottom: 10px; }
+    .pf-dock { position:relative;inset:auto;display:flex;justify-content:space-between;background:#101010;padding:6px 12px;margin-top:54px;z-index:22 }
+    .pf-dock .lang-toggle,.pf-chip{min-height:38px}
+    .pf-dock .lang-toggle span{padding:8px 12px}
+    .lightbox .lb-scroll{padding:48px 8px}
+    .lightbox.full .lb-scroll img{flex-shrink:0}
     .pf-chip { padding: 8px 11px 8px 9px; }
   }`;
   document.head.appendChild(css);
@@ -50,13 +54,20 @@
   slot.className = 'lang-slot';
   dock.append(chip, slot);
   document.body.appendChild(dock);
+  const compact=matchMedia('(max-width:760px)');
+  const placeDock=()=>{
+    const nav=document.querySelector('.topnav');
+    if(compact.matches && nav){nav.after(dock);dock.style.marginTop=Math.ceil(nav.offsetHeight)+'px'}
+    else {dock.style.removeProperty('margin-top');document.body.appendChild(dock)}
+  };
+  placeDock();compact.addEventListener('change',placeDock);const topbar=document.querySelector('.topnav');if(topbar && window.ResizeObserver)new ResizeObserver(()=>{if(compact.matches)dock.style.marginTop=Math.ceil(topbar.offsetHeight)+'px'}).observe(topbar);
 
   const link = (p, label, right) => {
     const a = document.createElement('a');
     if (right) a.className = 'r';
     if (p) {
       a.href = `../${p.dir}/index.html`;
-      a.style.setProperty('--img', `url("../${p.dir}/images/hero.jpg")`);
+      a.style.setProperty('--img', `url("../${p.dir}/images/${matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse)').matches?'mobile/':''}hero.jpg")`);
       a.innerHTML = `<span>${label}</span><b><i></i><span></span></b>`;
       a.querySelector('i').textContent = p.no;
       a.querySelector('b span').textContent = p.title;
@@ -73,4 +84,6 @@
   const foot = document.querySelector('footer');
   if (foot) foot.after(band); else document.body.appendChild(band);
 })();
+
+
 

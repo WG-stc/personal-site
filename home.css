@@ -2,3 +2,4 @@
 @media(max-width:700px){header,main{padding:0 5vw}nav{gap:4vw;font-size:13px}.logo svg{width:33px}h1{font-size:12vw;margin-top:6vw;line-height:1.1}.bottom span,.cross{display:none}.hint{bottom:22%}.tag,.tools{bottom:5%}.tools button{width:37px;height:37px}#grid,#journal,#about{grid-template-columns:1fr;gap:30px}section{padding:48px 0}h2{font-size:11vw}.heading{margin-bottom:25px}.heading a,footer{font-size:11px}summary{display:grid;grid-template-columns:1fr auto}time{grid-column:1/-1}footer{padding:25px 5vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 header{overflow:hidden}@media(max-aspect-ratio: 4/5){h1{font-size:15vw}}
+@media(max-width:700px){nav{gap:3vw}nav a,#lang{display:flex;align-items:center;min-height:40px}.tools button{width:42px;height:42px}#lang{padding:4px 9px}.hint{color:#ccc}footer{flex-wrap:wrap;gap:10px}}

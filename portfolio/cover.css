@@ -73,3 +73,4 @@ body { background: var(--ink); color: var(--paper); font-family: var(--sans); -w
 /* 中文：项目名用无衬线、不加宽字距 */
 html.zh .title .spaced { letter-spacing: .5em; }
 html.zh .projects .t b { letter-spacing: .04em; }
+@media(max-width:380px){.title h1{font-size:8vw;letter-spacing:.19em}.title-side,.index-side,.projects,.projects li{min-width:0;overflow-wrap:anywhere}}
