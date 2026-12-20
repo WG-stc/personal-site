@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rlz/fqCqYYafI+qK6AyQpOzbG+IsByyyT0BwLvHaQ8s=' 'sha256-2ywayCyRGW5tHPfA5vAgAUR0RFUYGXCpuMGx/V+1eOA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Model · Serene Shores Elderly &amp; Community Center</title>
+  
+  
+  
+  <link rel="stylesheet" href="style.css?v=3d1" />
+  <script>
+    // 出错时把原因写在载入提示里（例如 three.js 从 CDN 下载失败、WebGL 不可用）
+    addEventListener('error', (e) => {
+      const t = document.getElementById('loading-text');
+      if (t) t.textContent = 'Could not load the 3D model: ' + (e.message || (e.target && (e.target.src || e.target.href)) || 'unknown error');
+    }, true);
+    addEventListener('unhandledrejection', (e) => {
+      const t = document.getElementById('loading-text');
+      if (t) t.textContent = 'Could not load the 3D model: ' + (e.reason && e.reason.message || e.reason);
+    });
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three.module.js",
+        "three/addons/": "../vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="notes-layer"></div>
+  <div id="level-tags"></div>
+
+  <header class="title">
+    <a class="back" href="index.html">← Return to project</a>
+    <div class="name"><span class="seal" aria-hidden="true">邻<br />里</span><h1>Serene Shores<small>Elderly &amp; Community Center</small></h1></div>
+    <p>Xiangmen moat, Suzhou · 5,000 m² · Autumn 2024</p>
+  </header>
+
+  <nav class="views" aria-label="Camera views">
+    <button data-view="overview" class="active"><i>一</i>Both banks</button>
+    <button data-view="cc"><i>二</i>Community centre</button>
+    <button data-view="bridge"><i>三</i>On the bridge</button>
+    <button data-view="tea"><i>四</i>Tea house</button>
+    <button data-view="senior"><i>五</i>Senior centre</button>
+  </nav>
+
+  <div class="compass" title="North, from the site plan (portfolio p.10)">
+    <svg id="north" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><path d="M20 5 L26 22 L20 19 L14 22 Z" /><text x="20" y="34" text-anchor="middle">N</text></svg>
+    <span>Xiangmen<br />Suzhou</span>
+  </div>
+
+  <aside class="panel" aria-label="Controls">
+    <h2>Style</h2>
+    <div class="seg" id="style" role="radiogroup">
+      <button data-style="model">Model</button>
+      <button data-style="realistic">Realistic</button>
+      <button data-style="diagram">Diagram</button>
+    </div>
+    <button id="explode" class="toggle">Lift the roofs</button>
+    <h2>Section</h2>
+    <div class="seg" id="section-axis" role="radiogroup" aria-label="Section direction">
+      <button data-axis="ew" class="active" title="Long section along the bridge, like sections 1 and 2 in the portfolio">Along</button>
+      <button data-axis="ns" title="Cut across the moat, moving from the old city towards the new town">Across</button>
+      <button data-axis="top" title="Horizontal cut moving down from the roofs, read like the floor plans">Top down</button>
+    </div>
+    <input id="section" type="range" min="0" max="100" value="0" aria-label="Section cut position" />
+    <p class="hint" id="section-hint">Drag to cut through the buildings</p>
+    <h2>Floors · by plan</h2>
+    <div class="seg levels" id="levels" role="radiogroup"></div>
+    <button id="stack" class="toggle">Stack floors by plan</button>
+    <button id="structure" class="toggle">Structure only</button>
+    <h2>Buildings</h2>
+    <ul id="layers"></ul>
+    <h2>Surroundings</h2>
+    <div class="seg" id="outer-mode" role="radiogroup">
+      <button data-mode="show" class="active">Show</button>
+      <button data-mode="hide">Hide</button>
+    </div>
+    <h2>Sun</h2>
+    <input id="sun" type="range" min="0" max="360" value="230" aria-label="Sun direction" />
+  </aside>
+
+  <!-- 载入：水墨晕开 -->
+  <div class="loading" id="loading">
+    <div class="ink" aria-hidden="true"></div>
+    <p class="cue">Crossing the moat</p>
+    <span id="loading-text">Loading model…</span>
+    <div class="bar"><i id="loading-bar"></i></div>
+  </div>
+
+  <script type="module" src="main.js?v=3d1"></script>
+  <script src="../zh/common.js?v=3d1"></script>
+  <script src="../zh/community-center.js"></script>
+  <script src="../i18n.js"></script>
+<small style="position:fixed;bottom:3px;left:8px;pointer-events:none;opacity:.55">© Yuanhao Wang · wangyuanhao-stc.com</small><button id="model-tools" aria-expanded="false">Controls</button><script src="../tools.js"></script></body>
+</html>

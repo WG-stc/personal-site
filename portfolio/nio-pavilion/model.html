@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rlz/fqCqYYafI+qK6AyQpOzbG+IsByyyT0BwLvHaQ8s=' 'sha256-2ywayCyRGW5tHPfA5vAgAUR0RFUYGXCpuMGx/V+1eOA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Model · NIO Community Pavilion</title>
+  
+  
+  
+  <link rel="stylesheet" href="style.css?v=3d1" />
+  <script>
+    // 出错时把原因写在载入提示里（例如 three.js 从 CDN 下载失败、WebGL 不可用）
+    addEventListener('error', (e) => {
+      const t = document.getElementById('loading-text');
+      if (t) t.textContent = 'Could not load the 3D model: ' + (e.message || (e.target && (e.target.src || e.target.href)) || 'unknown error');
+    }, true);
+    addEventListener('unhandledrejection', (e) => {
+      const t = document.getElementById('loading-text');
+      if (t) t.textContent = 'Could not load the 3D model: ' + (e.reason && e.reason.message || e.reason);
+    });
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three.module.js",
+        "three/addons/": "../vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="tags"></div>
+
+  <header class="title">
+    <a class="back" href="index.html">← Return to project</a>
+    <h1>NIO Community Pavilion</h1>
+    <p>Luogang Park, Hefei · 150,000 m² · Summer 2024</p>
+  </header>
+
+  <!-- 电梯楼层显示：剖切到哪一层 -->
+  <div class="lift" aria-live="polite"><span class="arrow" id="lift-arrow">▼</span><b id="lift-floor">—</b><small id="lift-z">whole building</small></div>
+
+  <nav class="views" aria-label="Camera views">
+    <button data-view="overview" class="active"><i>01</i>From the lake</button>
+    <button data-view="pavilion"><i>02</i>The pavilion</button>
+    <button data-view="tower"><i>03</i>Down the tower</button>
+    <button data-view="section"><i>04</i>Section</button>
+  </nav>
+
+  <aside class="panel" aria-label="Controls">
+    <h2>Style</h2>
+    <div class="seg" id="style" role="radiogroup">
+      <button data-style="model">Model</button>
+      <button data-style="realistic">Realistic</button>
+      <button data-style="diagram">Zones</button>
+    </div>
+    <h2>Ground</h2>
+    <div class="seg" id="ground" role="radiogroup">
+      <button data-ground="xray" class="active" title="See the underground tower through the ground">See-through</button>
+      <button data-ground="solid" title="The ground as it is">Solid</button>
+    </div>
+    <button id="lift-pavilion" class="toggle">Lift the pavilion</button>
+    <h2>Section</h2>
+    <div class="seg" id="section-axis" role="radiogroup" aria-label="Section direction">
+      <button data-axis="along" class="active" title="Long cut through the pavilion and the tower">Along</button>
+      <button data-axis="across" title="Cut across, from the lake side">Across</button>
+      <button data-axis="top" title="Floor by floor, from the roof down to the bottom of the tower">Floors</button>
+    </div>
+    <input id="section" type="range" min="0" max="100" value="0" aria-label="Section cut position" />
+    <p class="hint" id="section-hint">Drag to cut through the building</p>
+    <h2>Parts</h2>
+    <ul id="layers"></ul>
+    <h2>Sun</h2>
+    <input id="sun" type="range" min="0" max="360" value="215" aria-label="Sun direction" />
+  </aside>
+
+  <!-- 载入：电梯从 G 一路降到 B8 -->
+  <div class="loading" id="loading">
+    <div class="lcd mono" id="loading-floor">G</div>
+    <p class="cue">Going down</p>
+    <span id="loading-text">Loading model…</span>
+    <div class="bar"><i id="loading-bar"></i></div>
+  </div>
+
+  <script type="module" src="main.js?v=3d1"></script>
+  <script src="../zh/common.js?v=3d1"></script>
+  <script src="../zh/nio-pavilion.js"></script>
+  <script src="../i18n.js"></script>
+<small style="position:fixed;bottom:3px;left:8px;pointer-events:none;opacity:.55">© Yuanhao Wang · wangyuanhao-stc.com</small><button id="model-tools" aria-expanded="false">Controls</button><script src="../tools.js"></script></body>
+</html>

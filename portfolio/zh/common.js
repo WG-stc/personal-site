@@ -62,3 +62,5 @@
   "Main content": "主要内容",
   "Key features": "项目特点"
 } });
+
+window.I18N_ZH_LIST.push({html:{"3D · Building":"3D · 建筑全貌","3D · Auditorium":"3D · 观众厅剖面","3D · Exploded view":"3D · 分层爆炸图","3D · Site overview":"3D · 场地全景","3D · Street level":"3D · 街道视角","3D · Facade":"3D · 立面细节","3D · First floor":"3D · 一层平面","3D · Stack floors":"3D · 楼层分解","3D · Circulation":"3D · 交通流线","3D · Long section":"3D · 纵剖面","3D · Cross section":"3D · 横剖面","3D · Kennels":"3D · 犬舍近景","3D · Eye level":"3D · 人视角","3D · Roof plan":"3D · 屋顶俯视","3D · Section":"3D · 建筑剖面","3D · Bridge":"3D · 连桥视角","3D · Lift roofs":"3D · 屋顶分解","3D · Structure":"3D · 结构视图","3D · Tea room":"3D · 茶室","3D · Senior center":"3D · 长者中心","3D · Tower":"3D · 地下塔楼","3D · Pavilion":"3D · 展馆近景","3D · B1 plan":"3D · 地下一层","Open 3D model":"打开三维模型","3D views":"三维视图","Controls":"控制面板","Close controls":"收起面板","Back to drawings":"返回图纸","Return to project":"返回项目","Choose a view":"选择视角","← Return to project":"← 返回项目"}});

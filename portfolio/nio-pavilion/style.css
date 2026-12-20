@@ -1,0 +1,90 @@
+/* 蔚来中心三维页：白色金属立面的面板 + 靛蓝强调；右上角一块电梯楼层显示屏，剖切到哪层就显示哪层。 */
+:root {
+  --panel: rgba(246, 246, 243, 0.92);
+  --ink: #17181b;
+  --ink-2: #4a4d55;
+  --muted: #868a94;
+  --blue: #2f45a8;
+  --line: rgba(23, 24, 27, 0.14);
+  --sans: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e9eaec; color: var(--ink); font: 12.5px/1.5 var(--sans); }
+.mono { font-family: var(--mono); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.title { position: fixed; top: 22px; left: 28px; pointer-events: none; }
+.title .back { pointer-events: auto; display: inline-block; margin-bottom: 10px; color: var(--ink-2); text-decoration: none; font: 12px var(--mono); border-bottom: 1px solid var(--line); }
+.title .back:hover { color: var(--blue); border-color: var(--blue); }
+.title h1 { margin: 0; font: 800 26px/1 var(--sans); letter-spacing: -.02em; }
+.title p { margin: 6px 0 0; font: 11px var(--mono); color: var(--ink-2); }
+body.embed .title { display: none; }
+
+/* 电梯楼层显示 */
+.lift { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #111317; color: #ff7a3d; border: 2px solid #2b2e35; font-family: var(--mono); }
+.lift b { font: 500 26px/1 var(--mono); min-width: 54px; text-align: center; }
+.lift small { color: #c9a48f; font-size: 11px; min-width: 120px; }
+.lift .arrow { font-size: 12px; opacity: .35; }
+.lift.on .arrow { opacity: 1; }
+
+.views { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; padding: 4px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.views button, .seg button { border: 0; background: transparent; color: var(--ink); cursor: pointer; font: inherit; transition: background .2s, color .2s; }
+.views button { display: flex; align-items: baseline; gap: 7px; padding: 8px 14px; border-right: 1px solid var(--line); }
+.views button:last-child { border-right: 0; }
+.views button i { font: 500 11px var(--mono); font-style: normal; color: var(--blue); }
+.views button:hover, .seg button:hover { background: rgba(47, 69, 168, .08); }
+.views button.active, .seg button.active { background: var(--ink); color: #f3f3f0; }
+.views button.active i { color: #8fa3ef; }
+
+.panel { position: fixed; top: 22px; right: 22px; width: 236px; padding: 16px; max-height: calc(100vh - 44px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); scrollbar-width: thin; }
+.panel h2 { margin: 16px 0 8px; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.panel h2::before { content: ''; width: 8px; height: 2px; background: var(--blue); }
+.panel h2:first-child { margin-top: 0; }
+.seg { display: flex; border: 1px solid var(--line); }
+.seg button { flex: 1; padding: 6px 0; font-size: 11.5px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.toggle { width: 100%; margin-top: 8px; padding: 7px 0; cursor: pointer; font: 500 12px/1 var(--sans); border: 1px solid var(--ink); background: transparent; color: var(--ink); }
+.toggle:hover { background: rgba(47, 69, 168, .08); }
+.toggle.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+#section-axis { margin-bottom: 8px; }
+input[type=range] { width: 100%; accent-color: var(--blue); }
+.hint { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+#layers { list-style: none; margin: 0; padding: 0; }
+#layers li { display: flex; align-items: center; gap: 9px; padding: 4px 0; cursor: pointer; user-select: none; border-bottom: 1px dotted var(--line); }
+#layers li:last-child { border-bottom: 0; }
+#layers .sw { width: 11px; height: 11px; flex: none; border: 1px solid rgba(0, 0, 0, .2); }
+#layers li.off { color: #aaa; }
+#layers li.off .sw { opacity: .25; }
+body.embed .panel { top: 16px; right: 16px; max-height: calc(100vh - 32px); }
+body.embed .lift { top: 16px; left: 16px; transform: none; }
+
+/* 载入：电梯显示屏从 G 降到 B8 */
+.loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--ink-2); transition: opacity .8s; z-index: 20; }
+.loading .lcd { display: inline-block; min-width: 110px; padding: 6px 18px; margin-bottom: 12px; background: #111317; color: #ff7a3d; font-size: 44px; border: 2px solid #2b2e35; }
+.loading .cue { margin: 0 0 4px; font: 700 18px/1.2 var(--sans); color: var(--ink); }
+#loading-text { font: 11px var(--mono); }
+.loading .bar { width: 200px; height: 2px; margin: 10px auto 0; background: var(--line); }
+.loading .bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+.loading.done { opacity: 0; pointer-events: none; }
+
+/* 图解风格的分区标签 */
+#tags { position: fixed; inset: 0; pointer-events: none; display: none; }
+body.diagram #tags { display: block; }
+.tag { position: absolute; left: 0; top: 0; padding: 3px 9px; white-space: nowrap; font: 600 12px/1.3 var(--sans); color: #fff; background: var(--c, var(--blue)); will-change: transform; }
+.tag small { display: block; font: 400 10px var(--mono); opacity: .85; }
+
+@media (max-width: 760px) {
+  .title { top: 12px; left: 12px; }
+  .title h1 { font-size: 18px; }
+  .title p { display: none; }
+  .lift { top: auto; bottom: 74px; left: 12px; transform: none; }
+  .lift b { font-size: 18px; min-width: 36px; }
+  .lift small { min-width: 0; }
+  .panel { top: auto; bottom: 130px; right: 10px; width: 196px; max-height: 44vh; }
+  .views { bottom: 12px; max-width: calc(100vw - 20px); overflow-x: auto; }
+  .views button { padding: 8px 10px; white-space: nowrap; }
+  #tags { display: none !important; }
+}
+
+#model-tools{display:none} @media(max-width:900px){#model-tools{display:block;position:fixed;top:14px;right:12px;padding:11px 14px;z-index:40;color:white;background:#171717;border:1px solid #999;font:14px Arial,sans-serif}body:not(.tools-open) .panel{display:none}body.tools-open .panel{position:fixed;top:66px;bottom:auto;right:10px;max-height:calc(100dvh - 160px);overflow:auto;z-index:35}.views{max-width:94vw;overflow-x:auto}.views button{flex-shrink:0}.title{pointer-events:none}.title a{pointer-events:auto}.title h1{max-width:65vw;font-size:18px}body .lang-toggle{bottom:80px}#scene{touch-action:none}}
