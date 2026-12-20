@@ -1,0 +1,75 @@
+/* 作品集封面：左白右黑，照纸本作品集第 1 页 */
+:root {
+  --ink: #0b0b0b;
+  --paper: #ffffff;
+  --grey: #8c8c8c;
+  --sans: "Helvetica Neue", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ink); color: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+.cover { display: grid; grid-template-columns: minmax(340px, 30%) 1fr; min-height: 100vh; }
+
+/* ---------- 左：标题 ---------- */
+.title-side { background: var(--paper); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6vh 2.5vw 5vh; }
+.collage { position: relative; width: min(100%, 300px, calc((100vh - 290px) * 300 / 470)); min-width: 150px; aspect-ratio: 300 / 470; margin-top: 1vh; }
+.collage .hline { position: absolute; left: -4%; right: -4%; top: 21%; height: 1px; background: var(--ink); }
+.strip { position: absolute; display: block; background-size: cover; background-repeat: no-repeat; filter: grayscale(1) contrast(1.05); transition: filter .5s, transform .5s, opacity .5s; opacity: 0; transform: translateY(14px); }
+.strip.in { opacity: 1; transform: none; }
+.vline { position: absolute; width: 1.5px; background: var(--ink); transform-origin: top; transform: scaleY(0); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.vline.in { transform: scaleY(1); }
+/* 悬停某个项目：它的竖条变彩色，其余变淡 */
+.collage.focus .strip { opacity: .28; }
+.collage.focus .strip.on { opacity: 1; filter: none; transform: translateY(-4px); }
+
+.title { text-align: center; width: 100%; max-width: 300px; }
+.title .spaced { margin: 0; font-size: 12px; letter-spacing: .72em; text-transform: uppercase; padding-left: .72em; }
+.title h1 { margin: 10px 0 0; padding: 0 0 8px; border-bottom: 1.5px solid var(--ink); font-size: clamp(30px, 2.6vw, 40px); font-weight: 800; letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; }
+.title .name { margin: 10px 0 4px; font-size: 22px; font-weight: 700; }
+.title .mail { margin: 10px 0 0; font-size: 12px; }
+.title .mail a { color: #333; text-decoration: none; border-bottom: 1px solid #bbb; }
+.title .mail a:hover { color: #000; border-color: #000; }
+.title .small { margin: 2px 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #333; }
+
+/* ---------- 右：目录 ---------- */
+.index-side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 8vh 6vw 6vh 9vw; }
+.backdrops { position: absolute; inset: 0; }
+.backdrops div { position: absolute; inset: 0; background-size: cover; background-position: center 40%; opacity: 0; transform: scale(1.04); transition: opacity .6s, transform 1.2s; }
+.backdrops div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 11, 11, .96) 20%, rgba(11, 11, 11, .55)); }
+.backdrops div.on { opacity: 1; transform: none; }
+
+.projects { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 9vh, 92px); }
+.projects a { display: grid; grid-template-columns: 4em 1fr; align-items: baseline; color: var(--paper); text-decoration: none; padding: 6px 0; opacity: 0; transform: translateX(-12px); transition: opacity .6s, transform .6s; }
+.projects a.in { opacity: 1; transform: none; }
+.projects .no { font-style: italic; font-size: 17px; color: #d8d8d8; }
+.projects .t { justify-self: end; text-align: right; }
+.projects .t b { display: block; font-weight: 400; font-size: clamp(18px, 1.6vw, 24px); transition: letter-spacing .4s; }
+.projects .t i { display: block; margin-top: 8px; font-style: normal; font-size: 12px; letter-spacing: .06em; color: var(--grey); max-height: 0; overflow: hidden; transition: max-height .4s, color .4s; }
+.projects .t b::after { content: '→'; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; transition: width .3s, margin .3s; }
+.projects a:hover .t b::after, .projects a:focus-visible .t b::after { width: 1.1em; margin-left: .4em; }
+.projects a:hover .t i, .projects a:focus-visible .t i { max-height: 2em; color: #cfcfcf; }
+.projects a:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+.projects.focus a:not(.on) { opacity: .35; }
+
+.lang-slot { position: absolute; top: 4vh; right: 6vw; z-index: 2; color: #fff; --lt-bg: #0b0b0b; }
+.hint { position: absolute; right: 6vw; bottom: 4vh; margin: 0; font-size: 11px; letter-spacing: .08em; color: #6d6d6d; }
+
+/* ---------- 手机：上下排 ---------- */
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; }
+  .title-side { padding: 7vh 8vw 5vh; gap: 5vh; }
+  .collage { width: min(70vw, 260px); }
+  .index-side { padding: 7vh 7vw 12vh; }
+  .projects { gap: 34px; }
+  .projects a { grid-template-columns: 2.6em 1fr; }
+  .projects .t i { max-height: none; color: #9a9a9a; line-height: 1.5; }
+  .hint { left: 7vw; right: 7vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip, .vline, .projects a, .backdrops div { transition: none; }
+}
+
+/* 中文：项目名用无衬线、不加宽字距 */
+html.zh .title .spaced { letter-spacing: .5em; }
+html.zh .projects .t b { letter-spacing: .04em; }

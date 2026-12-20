@@ -1,0 +1,1 @@
+for(const k of ["contextmenu","dragstart"])document.addEventListener(k,e=>{if(e.target.closest("img,svg,figure,.strip,.u-map"))e.preventDefault()},true)
