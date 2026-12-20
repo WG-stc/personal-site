@@ -14,7 +14,7 @@ labels.forEach(x=>x.textContent=en?x.dataset.en:x.dataset.cn);
 $('#lang').textContent=en?'中文':'EN';
 $('#grid').innerHTML=window.PORTFOLIO.map((p,i)=>{
 const name=en?p.title:['静安城市舞台剧院','愈养 · 流浪动物之家','静岸 · 长者与社区中心','蔚来中心'][i];
-return '<a href="portfolio/'+p.dir+'/index.html"><div><picture style="display:contents"><source media="(max-width: 760px), (max-width: 980px) and (pointer: coarse)" srcset="portfolio/'+p.dir+'/images/mobile/hero.jpg?v=fast2"><img decoding="async" loading="lazy" draggable="false" src="portfolio/'+p.dir+'/images/mobile/hero.jpg?v=fast2" alt="'+name+'"></picture></div><p><span class="meta">'+p.no+'</span>'+name+'</p></a>'
+return '<a href="portfolio/'+p.dir+'/index.html"><div><picture style="display:contents"><source type="image/webp" srcset="portfolio/'+p.dir+'/images/desktop/card.webp"><source media="(max-width: 760px), (max-width: 980px) and (pointer: coarse)" srcset="portfolio/'+p.dir+'/images/mobile/hero.jpg?v=fast2"><img decoding="async" loading="lazy" draggable="false" src="portfolio/'+p.dir+'/images/mobile/hero.jpg?v=fast2" alt="'+name+'"></picture></div><p><span class="meta">'+p.no+'</span>'+name+'</p></a>'
 }).join('');
 $('#entries').innerHTML=entries.map(a=>'<details><summary><time>'+a[0]+'</time>'+a[en?2:1]+'</summary><p>'+a[en?4:3]+'</p></details>').join('');
 }
