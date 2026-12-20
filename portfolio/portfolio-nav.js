@@ -67,7 +67,7 @@
     if (right) a.className = 'r';
     if (p) {
       a.href = `../${p.dir}/index.html`;
-      if(matchMedia('(hover:hover)').matches)a.addEventListener('mouseenter',()=>a.style.setProperty('--img', `url("../${p.dir}/images/${matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse)').matches?'mobile/':''}hero.jpg")`),{once:true});
+      if(matchMedia('(hover:hover)').matches)a.addEventListener('mouseenter',()=>a.style.setProperty('--img', `url("../${p.dir}/images/${matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse)').matches?'mobile/':'desktop/'}hero.jpg")`),{once:true});
       a.innerHTML = `<span>${label}</span><b><i></i><span></span></b>`;
       a.querySelector('i').textContent = p.no;
       a.querySelector('b span').textContent = p.title;
