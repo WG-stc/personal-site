@@ -19,6 +19,7 @@
     { x: 272, y: 150, w: 22, h: 160, p: 1, pos: 85, line: ['r', -25, 25] },
   ];
   const pct = (v, total) => `${(v / total) * 100}%`;
+  const previews = collage.dataset.strips.split("|");
   const strips = STRIPS.map((s, i) => {
     const a = document.createElement('a');
     a.className = 'strip';
@@ -27,7 +28,7 @@
     a.dataset.p = s.p;
     Object.assign(a.style, {
       left: pct(s.x, 300), top: pct(s.y, 470), width: pct(s.w, 300), height: pct(s.h, 470),
-      backgroundImage: `url("${hero(P[s.p])}")`, backgroundPosition: `${s.pos}% 50%`,
+      backgroundImage: `url("${previews[i]}")`, backgroundPosition: `${s.pos}% 50%`,
     });
     collage.appendChild(a);
 
@@ -50,7 +51,7 @@
     li.querySelector('i').textContent = p.meta;
     list.appendChild(li);
     const bg = document.createElement('div');
-    bg.style.backgroundImage = `url("${hero(p)}")`;
+    bg.dataset.hero=hero(p);
     backs.appendChild(bg);
     const a = li.querySelector('a');
     setTimeout(() => a.classList.add('in'), 500 + i * 120);
@@ -60,7 +61,7 @@
   let cur = -1;
   const focus = (i) => {
     if (i === cur) return;
-    cur = i;
+    cur = i; if(i>=0 && matchMedia("(hover:hover)").matches){const bg=rows[i].bg;bg.style.backgroundImage="url("+bg.dataset.hero+")"}
     const on = i >= 0;
     collage.classList.toggle('focus', on);
     list.classList.toggle('focus', on);
